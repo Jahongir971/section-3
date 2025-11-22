@@ -1,0 +1,173 @@
+    :root {
+        --accent: #1e90ff;
+        --shadow: 0 14px 40px rgba(0, 0, 0, 0.15);
+        --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.08);
+        --ease-smooth: cubic-bezier(.18, .89, .32, 1.28);
+        --ease-reveal: cubic-bezier(.16, .84, .44, 1);
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        padding: 40px;
+        background: #fff;
+        color: #111;
+    }
+
+    .about-section {
+        max-width: 1150px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        padding: 20px;
+        min-height: 480px;
+    }
+
+    /* ---- TEXT ---- */
+    .about-text {
+        flex: 1;
+        opacity: 0;
+        transform: translateY(55px);
+        transition:
+            opacity 1.5s var(--ease-reveal),
+            transform 1.5s var(--ease-reveal);
+    }
+
+    .about-text.in-view {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 20px;
+        background: #f0e7ff;
+        color: #7c3aed;
+        margin-bottom: 12px;
+        font-size: 13px;
+        box-shadow: var(--shadow-soft);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .badge:hover{
+        scale: 1.2;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 12px 20px;
+    }
+
+    .about-section h2 {
+        margin: 0 0 12px;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .about-section p{
+        color: #555;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* ---- IMAGE ---- */
+    .about-img-wrap {
+        flex: 1;
+        max-width: 500px;
+        opacity: 0;
+        transform: translateY(60px);
+        transition:
+            opacity 1.6s var(--ease-reveal),
+            transform 1.6s var(--ease-reveal);
+    }
+
+    .about-img-wrap.in-view {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .img-card {
+        position: relative;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        transition: transform .7s var(--ease-smooth), box-shadow .7s var(--ease-smooth);
+    }
+
+    .img-card img {
+        display: block;
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        transition: transform .8s var(--ease-smooth);
+    }
+
+    /* ---- HOVER ANIMATION ---- */
+    .img-card:hover {
+        transform: scale(1.04) rotate(1.5deg);
+        box-shadow: var(--shadow);
+    }
+
+    .img-card:hover img {
+        transform: scale(1.12);
+    }
+
+    /* ---- BOTTOM BADGE ---- */
+    .stat-badge {
+        position: absolute;
+        left: 20px;
+        bottom: -18px;
+        background: linear-gradient(180deg, #1ea7ff, #005bbb);
+        padding: 12px 16px;
+        border-radius: 14px;
+        color: #fff;
+        box-shadow: 0 14px 28px rgba(0, 80, 180, 0.25);
+        transition: transform .7s var(--ease-smooth);
+    }
+    
+    .about-section-texts{
+        transition: all 0.3s ease-in-out;
+        padding: 10px;
+        border-radius: 20px;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 12px 20px;
+        margin-top: 10px;
+    }
+
+    .about-section-texts:hover{
+        cursor: pointer;
+        scale: 1.1;
+        box-shadow: rgba(0, 0, 0, 0.08) 0px 12px 20px;
+    }
+
+    .img-card:hover+.stat-badge {
+        transform: translateY(-10px) scale(1.05);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media(max-width:900px) {
+        .about-section {
+            flex-direction: column-reverse;
+            padding: 10px;
+            gap: 30px;
+        }
+
+        .img-card img {
+            height: 300px;
+        }
+    }
+
+    @media(max-width:480px) {
+        body {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        .img-card img {
+            height: 240px;
+        }
+    }
